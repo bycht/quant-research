@@ -59,36 +59,24 @@
 
 ```mermaid
 flowchart LR
-    A([Снимки данных]) --> B[Факторы акций A]
-    A --> C[Тайминг BTC]
-    A --> D[Сигналы XGBoost]
-    B --> E[IC-тесты]
-    B --> F[Атрибуция]
-    C --> G[Поиск параметров]
-    C --> H[Walk-forward]
-    C --> I[Проверка издержек]
-    D --> J[Модели направления]
-    D --> K[Модели волатильности]
-    E --> L([Зафиксированные выводы])
-    F --> L
-    G --> L
-    H --> L
-    I --> L
-    J --> L
-    K --> L
+    A([Снимки данных])
 
-    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000
-    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
-    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
-    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000
-    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000
+    A --> B[Факторы акций A] --> E[IC-тесты] --> F[Атрибуция] --> L([Зафиксированные выводы])
+    A --> C[Тайминг BTC] --> G[Поиск параметров] --> H[Walk-forward] --> I[Проверка издержек] --> L
+    A --> D[Сигналы XGBoost] --> J[Модели направления] --> K[Модели волатильности] --> L
+
+    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000,font-size:12px
+    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000,font-size:12px
+    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000,font-size:12px
+    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000,font-size:12px
+    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000,font-size:12px
 ```
 
 ---

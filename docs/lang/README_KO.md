@@ -59,36 +59,24 @@
 
 ```mermaid
 flowchart LR
-    A([데이터 스냅샷]) --> B[중국 A주식 팩터]
-    A --> C[BTC 타이밍]
-    A --> D[XGBoost 신호]
-    B --> E[IC 테스트]
-    B --> F[성과 귀속]
-    C --> G[매개변수 탐색]
-    C --> H[워크포워드]
-    C --> I[비용 확인]
-    D --> J[방향 모델]
-    D --> K[변동성 모델]
-    E --> L([기록된 발견])
-    F --> L
-    G --> L
-    H --> L
-    I --> L
-    J --> L
-    K --> L
+    A([데이터 스냅샷])
 
-    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000
-    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
-    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
-    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000
-    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000
+    A --> B[중국 A주식 팩터] --> E[IC 테스트] --> F[성과 귀속] --> L([기록된 발견])
+    A --> C[BTC 타이밍] --> G[매개변수 탐색] --> H[워크포워드] --> I[비용 확인] --> L
+    A --> D[XGBoost 신호] --> J[방향 모델] --> K[변동성 모델] --> L
+
+    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000,font-size:12px
+    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000,font-size:12px
+    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000,font-size:12px
+    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000,font-size:12px
+    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000,font-size:12px
 ```
 
 ---

@@ -59,36 +59,24 @@
 
 ```mermaid
 flowchart LR
-    A([数据快照]) --> B[A 股因子]
-    A --> C[BTC 择时]
-    A --> D[XGBoost 信号]
-    B --> E[IC 检验]
-    B --> F[收益归因]
-    C --> G[参数搜索]
-    C --> H[Walk-forward]
-    C --> I[手续费检查]
-    D --> J[方向模型]
-    D --> K[波动率模型]
-    E --> L([记录结论])
-    F --> L
-    G --> L
-    H --> L
-    I --> L
-    J --> L
-    K --> L
+    A([数据快照])
 
-    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000
-    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
-    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
-    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000
-    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000
+    A --> B[A 股因子] --> E[IC 检验] --> F[收益归因] --> L([记录结论])
+    A --> C[BTC 择时] --> G[参数搜索] --> H[Walk-forward] --> I[手续费检查] --> L
+    A --> D[XGBoost 信号] --> J[方向模型] --> K[波动率模型] --> L
+
+    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000,font-size:12px
+    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000,font-size:12px
+    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000,font-size:12px
+    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000,font-size:12px
+    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000,font-size:12px
 ```
 
 ---

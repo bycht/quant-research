@@ -59,36 +59,24 @@ Este repositorio registra cómo cambiaron las conclusiones al probar más filtro
 
 ```mermaid
 flowchart LR
-    A([Instantáneas de datos]) --> B[Factores de acciones A]
-    A --> C[Timing de BTC]
-    A --> D[Señales XGBoost]
-    B --> E[Pruebas IC]
-    B --> F[Atribución]
-    C --> G[Búsqueda de parámetros]
-    C --> H[Walk-forward]
-    C --> I[Comprobación de costes]
-    D --> J[Modelos de dirección]
-    D --> K[Modelos de volatilidad]
-    E --> L([Conclusiones registradas])
-    F --> L
-    G --> L
-    H --> L
-    I --> L
-    J --> L
-    K --> L
+    A([Instantáneas de datos])
 
-    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000
-    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
-    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
-    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
-    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000
-    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
-    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000
+    A --> B[Factores de acciones A] --> E[Pruebas IC] --> F[Atribución] --> L([Conclusiones registradas])
+    A --> C[Timing de BTC] --> G[Búsqueda de parámetros] --> H[Walk-forward] --> I[Comprobación de costes] --> L
+    A --> D[Señales XGBoost] --> J[Modelos de dirección] --> K[Modelos de volatilidad] --> L
+
+    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000,font-size:12px
+    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000,font-size:12px
+    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000,font-size:12px
+    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000,font-size:12px
+    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000,font-size:12px
+    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000,font-size:12px
+    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000,font-size:12px
 ```
 
 ---
