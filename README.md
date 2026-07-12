@@ -1,259 +1,322 @@
-# 📊 QuantResearch
+<div align="center">
 
-> A systematic quantitative strategy research project covering A-share factor mining, crypto timing strategies, and machine learning signals. Continuously updated.
+# 📈 quant-research
 
-🌐 [中文版](./README_CN.md)
+### *Keep the winners, the failures, and the assumptions visible.*
+
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-reproduce-the-research) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-install) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-data-snapshots) [![Last Commit](https://img.shields.io/github/last-commit/okht/quant-research?color=7C3AED)](https://github.com/okht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/okht/quant-research?style=social)](https://github.com/okht/quant-research)
+
+[![A-shares](https://img.shields.io/badge/A--shares-factor%20research-E11D48)](#-a-share-factor-research) [![Crypto](https://img.shields.io/badge/Crypto-BTC%20timing-F59E0B)](#-btc-timing-research) [![Machine Learning](https://img.shields.io/badge/ML-XGBoost-65A30D)](#-machine-learning-signals) [![Backtest Only](https://img.shields.io/badge/Use-backtest%20only-EF4444)](#-limitations)
+
+<br>
+
+<table>
+<tr><td align="left">
+
+🧪 &nbsp;Want to inspect the full research path, including weak factors and failed strategy ideas?<br>
+💸 &nbsp;Need transaction costs, attribution, drawdown, and validation to stay visible beside returns?<br>
+🗂️ &nbsp;Prefer notebooks and data snapshots you can inspect cell by cell?
+
+</td></tr>
+</table>
+
+### ✨ quant-research is a public notebook trail for systematic strategy experiments.
+
+**Data → hypothesis → signal → backtest → validation → documented finding**
+
+<br>
+
+[📣 Snapshot](#-research-snapshot) · [🧪 Tracks](#-research-tracks) · [🏆 Results](#-recorded-results) · [⚡ Install](#-install) · [🚀 Reproduce](#-reproduce-the-research) · [📐 Methodology](#-methodology-and-assumptions) · [🗂 Data](#-data-snapshots) · [📂 Structure](#-project-structure) · [📌 Limitations](#-limitations)
+
+[**English**](README.md) · [**简体中文**](docs/lang/README_ZH.md) · [**Español**](docs/lang/README_ES.md) · [**Deutsch**](docs/lang/README_DE.md) · [**日本語**](docs/lang/README_JA.md) · [**Русский**](docs/lang/README_RU.md) · [**Português**](docs/lang/README_PT.md) · [**한국어**](docs/lang/README_KO.md)
+
+</div>
 
 ---
 
-## 🏆 Current Best Strategy（BTC/USDT Daily）
+## 📣 Research snapshot
 
-**Strategy: MACD(16,35,9) + Fear & Greed Filter(<80) + 3% Stop Loss**
+| Item | Current repository state |
+|------|--------------------------|
+| **Format** | Six primary Jupyter notebooks with saved outputs |
+| **Research tracks** | A-share factors, BTC/USDT timing, and XGBoost signals |
+| **A-share snapshot** | 2023-01-03 through 2026-03-27 |
+| **Crypto snapshot** | Daily and hourly data through 2026-03-28 |
+| **Execution** | Backtests and exploratory analysis only |
+| **Production layer** | No live-trading module, CLI, package, test suite, or CI workflow |
 
-| Metric | Value |
-|--------|-------|
-| 📅 Period | 2023.01 — 2026.03 |
-| 💰 Cumulative Return (after fees) | **+384%** |
-| 📈 Benchmark (Buy & Hold) | +127% |
-| ⚡ Sharpe Ratio | **1.70** |
-| 🛡️ Max Drawdown | **-16%** |
-| 🔁 Avg Trades / Year | 21 |
+This repository records how conclusions changed as more filters, costs, frequencies, and models were tested. Negative results remain part of the research history.
 
 ---
 
-## 🗺️ Strategy Evolution Map
+## 🧪 Research tracks
+
+| Track | Core question | Main artifacts |
+|-------|---------------|----------------|
+| 🇨🇳 **A-share factors** | Do momentum, reversal, turnover, and ROE explain cross-sectional returns? | IC tests, composite factor, risk-control backtest, return attribution |
+| ₿ **BTC timing** | Can trend, sentiment, funding, and stop rules improve a BTC/USDT timing strategy? | Parameter search, walk-forward checks, cost estimate, failed extensions |
+| 🤖 **Machine learning** | Can XGBoost classify future return targets or volatility regimes? | Daily and hourly classification, risk filter, fee-drag experiment |
 
 ```mermaid
-graph TD
-    A["📊 Quant Strategy Overview"] --> B["🇨🇳 A-Share Strategy"]
-    A --> C["₿ Crypto Strategy"]
-    A --> D["🤖 ML Strategy"]
+flowchart LR
+    A([Data snapshots]) --> B[A-share factors]
+    A --> C[BTC timing]
+    A --> D[XGBoost signals]
+    B --> E[IC tests]
+    B --> F[Attribution]
+    C --> G[Parameter search]
+    C --> H[Walk-forward]
+    C --> I[Cost check]
+    D --> J[Direction models]
+    D --> K[Volatility models]
+    E --> L([Recorded findings])
+    F --> L
+    G --> L
+    H --> L
+    I --> L
+    J --> L
+    K --> L
 
-    B --> B1["Data\nakshare CSI300"]
-    B1 --> B2["3-Factor IC Test"]
-    B2 --> B2a["Momentum\nIC=-0.0023 ❌"]
-    B2 --> B2b["Reversal\nIC=0.0062 ❌"]
-    B2 --> B2c["Turnover\nIC=0.0290 weak"]
-    B2 --> B2d["Multi-Factor\nIC=0.0328 ICIR=0.22 weak"]
-    B2d --> B3["Backtest v1\nSharpe0.24 ❌"]
-    B3 --> B4["Add Risk Control\nMA200 + 3% Stop Loss"]
-    B4 --> B4a["Return+16.75% Sharpe0.43\nBeats CSI300 ✅"]
-    B4a --> B5["Return Attribution"]
-    B5 --> B5a["Timing +65% ✅\nStock Selection ≈0 ❌"]
-    B4a --> B6["Position Sizing\n5%→100%"]
-    B6 --> B6a["100% Position Sharpe1.03\nAlpha from Timing ✅"]
-
-    C --> C1["Data\nOKX/Binance/CoinMetrics"]
-    C1 --> C2["MACD Timing\nDefault 12,26,9"]
-    C2 --> C2a["Return+135% Sharpe1.00\nDD-32%"]
-    C2 --> C3["Parameter Optimization"]
-    C3 --> C3a["Best 16,35,9\nReturn+339% Sharpe1.61\nDD-21% ✅"]
-    C3a --> C4["Walk-Forward\nAvg Val Sharpe0.62 ⚠️"]
-    C3a --> C5["Add Signal Filters"]
-    C5 --> C5a["Funding Rate\n+310% Sharpe1.17"]
-    C5 --> C5b["Fear & Greed <80\n+423% Sharpe1.70 ✅"]
-    C5 --> C5c["Volume Factor\nInvalid ❌"]
-    C5 --> C5d["On-chain Addr\nIC=-0.01 ❌"]
-    C5b --> C6["Add 3% Stop Loss\n+443% Sharpe1.70 DD-15% ✅"]
-    C6 --> C6a["🏆 After Fees\n+384% 21 trades/yr\nFinal Best Strategy"]
-    C3a --> C7["Hourly MACD\n150,400,20"]
-    C7 --> C7a["Before fees+682%\nAfter fees+439% ≈"]
-    C3a --> C8["Advanced Research"]
-    C8 --> C8a["Multi-Timeframe\n+199% ❌ Over-filtered"]
-    C8 --> C8b["Short Selling\n+216% ❌ BTC upward bias"]
-    C8 --> C8c["Position Sizing\n+153~215% ❌\nFull position better for BTC"]
-
-    D --> D1["Daily XGBoost\n1183 samples"]
-    D1 --> D1a["Price Direction\n51% acc ❌"]
-    D1 --> D1b["Volatility Direction\n45% acc ❌ too few samples"]
-    D1 --> D2["Hourly XGBoost\n28217 samples"]
-    D2 --> D2a["Price Direction\n47% acc ❌"]
-    D2 --> D2b["Volatility Level\n67% acc ✅ clustering effect"]
-    D2b --> D3["ML Risk Strategy\n+200% Sharpe1.10 ✅"]
-    D3 --> D4["MACD+ML\nBefore fees +178% Sharpe1.34"]
-    D4 --> D4a["After fees +48%\n158 trades/yr fees 45% ❌"]
-    D4a --> D5["Conclusion: ML suits daily vol prediction\nnot hourly timing ⚠️"]
+    style A fill:#FEF3C7,stroke:#F59E0B,stroke-width:2px,color:#000
+    style B fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
+    style C fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
+    style D fill:#DBEAFE,stroke:#3B82F6,stroke-width:2px,color:#000
+    style E fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
+    style F fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
+    style G fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
+    style H fill:#EDE9FE,stroke:#8B5CF6,stroke-width:1px,color:#000
+    style I fill:#FEF2F2,stroke:#EF4444,stroke-width:1px,color:#000
+    style J fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
+    style K fill:#F1F5F9,stroke:#64748B,stroke-width:1px,color:#000
+    style L fill:#DCFCE7,stroke:#22C55E,stroke-width:2px,color:#000
 ```
 
 ---
 
-## 📁 Project Structure
+## 🏆 Recorded results
 
-```
-QuantResearch/
-├── 01_data/                    # 🔧 Data Engineering
-│   └── 01_data_cleaning.ipynb  # Data acquisition, adjustment, quality check
-├── 02_factors/                 # 🔬 Factor Research
-│   ├── 02_factor_ictest.ipynb  # Cross-sectional IC testing
-│   └── 04_ml_factor.ipynb      # Machine learning factors
-├── 03_backtest/                # 📈 Strategy Backtesting
-│   ├── 03_backtest.ipynb       # Backtest framework, risk control, attribution
-│   └── 03_roe_factor.ipynb     # Fundamental factor research
-└── 04_crypto/                  # ₿ Crypto Strategies
-    ├── 01_crypto_data.ipynb    # Multi-exchange data ingestion
-    └── 02_live_trading.ipynb   # Live execution framework
-```
+These numbers are saved notebook outputs from the repository snapshot. They describe historical experiments under the assumptions listed below.
 
----
+### BTC full-sample backtest snapshot
 
-## 🇨🇳 Research Track 1: A-Share Factor Research
+The documented reference full-sample variant combines `MACD(16,35,9)`, a Fear & Greed filter below `80`, and a simulated `3%` daily stop rule. The notebook also records `+1335.98%` and `+612.25%` from tighter `1%` and `2%` clipping thresholds, which makes stop selection highly sensitive to this simplified model.
 
-### Data Engineering
+| Metric | Recorded value | Interpretation |
+|--------|---------------:|----------------|
+| Sample | 2023-01-01 → 2026-03-28 | BTC/USDT daily snapshot |
+| Gross cumulative return | `+423.22%` | Before the final transaction-cost estimate |
+| Estimated after-cost return | `+383.97%` | Uses `0.1%` per signal change |
+| Buy-and-hold return | `+301.59%` | Same daily backtest window |
+| Estimated after-cost max drawdown | `-16.25%` | Final cost-estimate cell with the clipped daily stop model |
+| Reported Sharpe | `1.7001` | Computed from signal returns before stop and fee adjustments |
+| Average signal changes | About `21` per year | The notebook estimates roughly `2.13%` annual fee drag |
 
-- Source: akshare, CSI300 constituents, forward-adjusted daily OHLCV
-- Cleaning: dividend/split adjustment, suspension filling, MAD winsorization, survivorship-bias-free universe
+The reported Sharpe and after-cost return use different return series. An after-cost Sharpe still needs a clean recomputation.
 
-### Factor IC Test Results
+### Walk-forward check
 
-| Factor | IC Mean | ICIR | IC>0 Rate | Verdict |
-|--------|---------|------|-----------|---------|
-| Momentum (20D) | -0.0023 | -0.011 | 50.6% | ❌ Invalid |
-| Reversal (5D) | 0.0062 | 0.032 | 49.6% | ❌ Invalid |
-| Turnover Rate | 0.0290 | 0.109 | 55.1% | ⚠️ Weak |
-| 3-Factor Composite | 0.0328 | 0.224 | 58.3% | ⚠️ Weak |
+| Check | Recorded result | Reading |
+|-------|----------------:|---------|
+| Final BTC workflow, average validation Sharpe | `0.6224` | Lower than the full-sample result; parameter stability is limited |
+| Earlier MACD-only walk-forward, average validation Sharpe | `0.4348` | Positive average with meaningful fold variation |
 
-> Passing bar: IC Mean > 0.05, ICIR > 0.5, IC>0 > 55%
+### What held up and what failed
 
-### Backtest & Return Attribution
-
-| Strategy | Cumulative Return | Sharpe | Max DD |
-|----------|------------------|--------|--------|
-| 3-Factor Composite (base) | +8.56% | 0.24 | -22.73% |
-| + MA200 Timing + Stop Loss | +16.75% | 0.43 | -15.06% |
-| CSI300 Benchmark | +10.17% | — | — |
-
-**💡 Attribution Findings**
-- Pure Timing (MA200, full position): +65%, Sharpe 1.15 ✅
-- Pure Stock Selection (3-factor, no risk control): +8.56%, Sharpe 0.24 ❌
-- **All alpha originates from the timing module; factor selection contributes zero**
+| Experiment | Recorded result | Status |
+|------------|-----------------|--------|
+| BTC MACD + sentiment + 3% stop | Reference full-sample daily result | Research reference only; stop-threshold sensitivity is high |
+| A-share timing-only attribution | `+65.28%`, Sharpe `1.1479` | Stronger than the stock-selection leg |
+| A-share three-factor selection | `+8.56%`, Sharpe `0.2423` | Weak |
+| BTC multi-timeframe confluence | `+199.01%`, Sharpe `1.4897` | Lower than the simpler full-position strategy |
+| BTC long-short variants | Sharpe `0.9833` to `1.1150` | Lower than long-only timing |
+| Daily return-target XGBoost | Accuracy near `51%` | Near random |
+| Hourly volatility classifier | Accuracy near `67%` | Exploratory; label construction leaks full-sample information |
+| Hourly MACD + ML after costs | `+48.42%`, Sharpe `1.1212` | Fee drag materially reduces the pre-fee result |
 
 ---
 
-## ₿ Research Track 2: Crypto Timing Strategy
+## 🇨🇳 A-share factor research
 
-### Data Infrastructure
+### Factor IC snapshot
 
-| Data Type | Source | Coverage |
-|-----------|--------|---------|
-| BTC/USDT Daily | OKX API | 2023.01–now, 1,183 bars |
-| BTC/USDT Hourly | OKX API | 2023.01–now, 28,385 bars |
-| Funding Rate | Binance API | 2019.09–now, 7,174 records |
-| Fear & Greed Index | Alternative.me | 2020.10–now, 2,000 records |
-| On-chain Active Addresses | CoinMetrics | 2020.10–now |
+| Factor | IC mean | ICIR | Reading |
+|--------|--------:|-----:|---------|
+| 20-day momentum | `-0.0023` | `-0.0112` | No useful signal in this sample |
+| 5-day reversal | `0.0062` | `0.0323` | No useful signal in this sample |
+| Turnover | `0.0290` | `0.1089` | Weak |
+| Three-factor composite | `0.0328` | `0.2237` | Weak |
+| ROE | — | `0.0097` | Weak and data-limited |
 
-### Strategy Iteration
+### Return attribution
 
-| Strategy Version | Cum. Return | Sharpe | Max DD |
-|-----------------|-------------|--------|--------|
-| MACD Default (12,26,9) | +135% | 1.00 | -32% |
-| MACD Optimized (16,35,9) | +339% | 1.61 | -21% |
-| + Funding Rate Filter | +310% | 1.17 | -49% |
-| + Fear & Greed Filter (<80) | +423% | 1.70 | -15% |
-| + 3% Stop Loss | +443% | 1.70 | -15% |
-| **🏆 After Transaction Costs** | **+384%** | **1.70** | **-16%** |
+| Strategy leg | Cumulative return | Sharpe | Max drawdown |
+|--------------|------------------:|-------:|-------------:|
+| Three-factor selection | `+8.56%` | `0.2423` | `-22.73%` |
+| Timing and risk control | `+65.28%` | `1.1479` | `-11.97%` |
+| Selection + risk control at 20% position | `+16.75%` | `0.4341` | `-15.06%` |
 
-### Walk-Forward Validation
-
-| Fold | Best Params | Train Sharpe | Val Sharpe |
-|------|------------|-------------|-----------|
-| 1 | (16,35,9) | 2.99 | -0.65 |
-| 2 | (16,35,12) | 2.90 | -0.18 |
-| 3 | (20,26,12) | 1.73 | 3.22 |
-| 4 | (8,21,7) | 0.42 | 0.09 |
-| **Average** | — | — | **0.62** |
-
-### Factor Validity Summary
-
-| Factor | Test Result | Included |
-|--------|-------------|---------|
-| MACD Trend | Sharpe 1.61, core signal | ✅ Yes |
-| Fear & Greed | Composite Sharpe 1.70 | ✅ Filter |
-| Funding Rate | Standalone Sharpe 1.17 | Candidate |
-| Volume Factor | Invalid, over-filters in combo | ❌ No |
-| On-chain Addresses | IC=-0.01, ETF-cycle failure | ❌ No |
-
-### Advanced Explorations
-
-| Direction | Result | Root Cause |
-|-----------|--------|-----------|
-| Multi-timeframe Confluence | +199% ❌ | Holding time drops to 28%, misses rallies |
-| Short Selling | +216% ❌ | BTC long-term upward bias |
-| Position Sizing | +153–215% ❌ | Strong trend asset; full position dominates |
-| Hourly MACD (after fees) | +439% ≈ | 102 trades/yr; fee drag significant |
+The attribution points toward timing as the main source of historical performance in this experiment. The constituent construction uses the current CSI 300 list, so the A-share study may contain survivorship bias.
 
 ---
 
-## 🤖 Research Track 3: Machine Learning Signals
+## ₿ BTC timing research
 
-### Experiment Results
+| Stage | Cumulative return | Sharpe | Max drawdown |
+|-------|------------------:|-------:|-------------:|
+| Default MACD `12,26,9` | `+135.44%` | `0.9987` | `-32.10%` |
+| Optimized MACD `16,35,9` | `+338.95%` | `1.6079` | `-21.65%` |
+| MACD + Fear & Greed + 3% stop | `+423.22%` gross | `1.7001` pre-cost series | `-15.66%` simulated |
+| Final cost estimate | `+383.97%` net | Pending recomputation | `-16.25%` |
 
-| Target | Frequency | Samples | Accuracy | Verdict |
-|--------|-----------|---------|----------|---------|
-| 5D Price Direction | Daily | 1,183 | 51% | ❌ Near-random |
-| 10D Price Direction | Daily | 1,183 | 45% | ❌ Below random |
-| 24H Price Direction | Hourly | 28,217 | 47% | ❌ Near-random |
-| **24H Volatility Level** | **Hourly** | **28,217** | **67%** | **✅ Effective** |
-
-### Strategy Performance
-
-| Strategy | Cum. Return | Sharpe | Note |
-|----------|-------------|--------|------|
-| ML Risk Prediction | +200% | 1.10 | Beats buy & hold ✅ |
-| MACD + ML (pre-fee) | +178% | 1.34 | — |
-| MACD + ML (post-fee) | +48% | — | 45% eaten by fees ❌ |
-
-**💡 Conclusion: ML volatility prediction adds value at daily frequency; hourly frequency is not deployable due to transaction costs**
+Additional experiments cover funding-rate filters, on-chain active addresses, volume, multi-timeframe confirmation, short selling, and dynamic position sizing. The notebook keeps these branches even when they reduce performance.
 
 ---
 
-## 📌 Key Research Findings
+## 🤖 Machine learning signals
 
-| # | Finding |
-|---|---------|
-| 1 | 🎯 **Simple strategies are more robust**: MACD + sentiment filter + stop loss beats all complex attempts |
-| 2 | 🔍 **Return attribution is essential**: 100% of A-share alpha comes from timing; stock selection contributes zero |
-| 3 | 💸 **Transaction costs set the minimum viable frequency**: 21 trades/yr (daily) is negligible; 100+/yr (hourly) eliminates alpha |
-| 4 | ⚠️ **Walk-Forward is mandatory against overfitting**: In-sample Sharpe peaks at 2.99; out-of-sample averages 0.62 |
-| 5 | 📐 **Asset characteristics determine strategy shape**: BTC suits full-position trend following; A-shares suit cross-sectional factor selection |
+| Target | Frequency | Samples | Accuracy | Reading |
+|--------|-----------|--------:|---------:|---------|
+| 5-day return above 1% | Daily | `1,123` | `51%` | Near random |
+| Positive 10-day return | Daily | `1,123` | `45%` | Below random |
+| 24-hour price direction | Hourly | `28,217` | `47%` | Near random |
+| 24-hour volatility level | Hourly | `28,217` | `67%` | Exploratory; threshold uses the full sample |
+
+The volatility classifier was also tested as a risk filter. Its stronger classification score did not remove the fee problem from the higher-frequency strategy.
 
 ---
 
-## 🛠️ Tech Stack
+## ⚡ Install
 
-```
-Python 3.10+
-pandas / numpy          Time series & data processing
-akshare                 A-share market data
-ccxt                    Multi-exchange crypto API
-requests                On-chain & sentiment data APIs
-xgboost / scikit-learn  ML modeling & evaluation
-matplotlib              Visualization
+The saved notebooks were last executed with Python `3.13.5` kernels.
+
+```bash
+git clone https://github.com/okht/quant-research.git
+cd quant-research
+
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install jupyterlab pandas numpy matplotlib akshare ccxt requests xgboost scikit-learn
+
+jupyter lab
 ```
 
----
+On Windows PowerShell, activate the environment with:
 
-## 🗂️ Data Files
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-| File | Description |
-|------|-------------|
-| `03_backtest/close_data.csv` | CSI300 daily close prices |
-| `03_backtest/volume_data.csv` | CSI300 turnover rates |
-| `04_crypto/btc_daily.csv` | BTC/USDT daily OHLCV |
-| `04_crypto/btc_1h.csv` | BTC/USDT hourly OHLCV |
-| `04_crypto/btc_funding_full.csv` | BTC perpetual funding rates |
-| `04_crypto/btc_fng.csv` | Crypto Fear & Greed Index |
-| `04_crypto/crypto_close.csv` | Top 10 crypto close prices |
+The repository has no lockfile or automated environment check. Package behavior may differ across versions.
 
 ---
 
-## 🔭 Roadmap
+## 🚀 Reproduce the research
 
-- [ ] Multi-coin cross-sectional factor selection (20+ coins)
-- [ ] Dynamic position sizing via daily volatility prediction
-- [ ] Live execution module (OKX API)
-- [ ] A-share fundamental factors (ROE/TTM): pending stable data source
-- [ ] Cross-asset correlation factor research
+Suggested reading and execution order:
+
+| Order | Notebook | Purpose |
+|------:|----------|---------|
+| 1 | [`01_data/01_data_cleaning.ipynb`](01_data/01_data_cleaning.ipynb) | A-share acquisition, cleaning, and first factor checks |
+| 2 | [`02_factors/02_factor_ictest.ipynb`](02_factors/02_factor_ictest.ipynb) | Momentum, reversal, turnover, and composite IC tests |
+| 3 | [`03_backtest/03_backtest.ipynb`](03_backtest/03_backtest.ipynb) | A-share backtest, risk control, position sizing, and attribution |
+| 4 | [`03_backtest/03_roe_factor.ipynb`](03_backtest/03_roe_factor.ipynb) | ROE data experiment |
+| 5 | [`04_crypto/01_crypto_data.ipynb`](04_crypto/01_crypto_data.ipynb) | Crypto data, timing strategies, validation, and cost checks |
+| 6 | [`02_factors/04_ml_factor.ipynb`](02_factors/04_ml_factor.ipynb) | XGBoost experiments using the crypto data snapshots |
+
+Some cells load committed CSV snapshots; others call public market-data endpoints. Refreshing the Binance funding-rate section currently assumes a local proxy at `127.0.0.1:7897`. Remove or adapt that proxy configuration before rerunning it elsewhere.
+
+The notebooks contain sequential exploratory cells. Restart the kernel and run carefully, checking which variables and data ranges each later cell inherits.
 
 ---
 
-*🔄 Research in progress — Last updated: 2026.03*
+## 📐 Methodology and assumptions
+
+| Topic | Current implementation |
+|-------|------------------------|
+| Signal timing | Strategy signals are generally shifted by one period before return application |
+| BTC transaction cost | Final estimate subtracts `0.1%` when the signal changes |
+| Slippage and spread | Omitted |
+| Stop loss | Simulated by clipping a daily strategy return at the chosen threshold |
+| Parameter search | Multiple MACD grids are tested; full-sample and walk-forward results are both retained |
+| A-share universe | Built from a current CSI 300 constituent pull, with possible survivorship bias |
+| ML volatility label | Uses a full-sample median threshold, which leaks test-period information |
+| Reproducibility | Data snapshots and outputs are committed; dependency versions are not pinned |
+
+These assumptions materially affect the results. A production-quality evaluation would need point-in-time universes, clean train/validation/test boundaries, slippage, execution constraints, after-cost risk metrics, and independent reruns.
+
+---
+
+## 🗂 Data snapshots
+
+| File | Rows | Coverage or role |
+|------|-----:|------------------|
+| `03_backtest/close_data.csv` | `781 × 296 assets` | A-share close-price panel |
+| `03_backtest/volume_data.csv` | `781 × 296 assets` | A-share turnover panel |
+| `03_backtest/roe_data.csv` | `781 × 46 assets` | Partial ROE panel |
+| `04_crypto/btc_daily.csv` | `1,183` | BTC/USDT daily, 2023-01-01 → 2026-03-28 |
+| `04_crypto/btc_1h.csv` | `28,385` | BTC/USDT hourly, 2023-01-01 → 2026-03-28 |
+| `04_crypto/btc_funding_full.csv` | `7,174` | BTC perpetual funding rate |
+| `04_crypto/btc_fng.csv` | `2,000` | Fear & Greed Index |
+| `04_crypto/btc_active_addr.csv` | `2,000` | On-chain active-address snapshot |
+| `04_crypto/crypto_close.csv` | `1,183 × 10 assets` | Multi-crypto close-price panel |
+
+Committed market data can have licensing, redistribution, revision, and timestamp considerations. Check the source terms before reusing it elsewhere.
+
+---
+
+## 📂 Project structure
+
+```text
+quant-research/
+├── README.md
+├── README_CN.md
+├── 01_data/
+│   └── 01_data_cleaning.ipynb
+├── 02_factors/
+│   ├── 02_factor_ictest.ipynb
+│   └── 04_ml_factor.ipynb
+├── 03_backtest/
+│   ├── 03_backtest.ipynb
+│   ├── 03_roe_factor.ipynb
+│   ├── close_data.csv
+│   ├── volume_data.csv
+│   └── roe_data.csv
+└── 04_crypto/
+    ├── 01_crypto_data.ipynb
+    ├── btc_daily.csv
+    ├── btc_1h.csv
+    ├── btc_funding_full.csv
+    ├── btc_fng.csv
+    ├── btc_active_addr.csv
+    └── crypto_close.csv
+```
+
+There is currently no `02_live_trading.ipynb` or live execution module in the repository.
+
+---
+
+## 📌 Limitations
+
+- This repository is a research archive built from historical data and exploratory notebooks.
+- Full-sample results include model and parameter-selection risk.
+- The final after-cost BTC return and the reported Sharpe come from different return series.
+- The daily stop model omits intraday path, gaps, order-book depth, spread, and slippage.
+- Tight daily-return clipping can mechanically inflate simulated returns and does not represent executable stop-loss behavior.
+- The A-share universe may contain survivorship bias.
+- The ML volatility label uses information from the full dataset.
+- Saved outputs may differ when data providers revise history or dependencies change.
+- No broker integration, order management, risk service, monitoring, or live-trading safeguards are included.
+
+For research and education only. No investment advice or production trading system is provided.
+
+---
+
+<div align="center">
+
+**A research result is useful when its assumptions and failures remain inspectable.**
+
+<br>
+
+Maintained by [okht](https://github.com/okht)
+
+</div>
