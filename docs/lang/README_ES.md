@@ -4,7 +4,7 @@
 
 ### *Mantén visibles los aciertos, los fallos y los supuestos.*
 
-[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-reproducir-la-investigación) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-instalación) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-instantáneas-de-datos) [![Last Commit](https://img.shields.io/github/last-commit/okht/quant-research?color=7C3AED)](https://github.com/okht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/okht/quant-research?style=social)](https://github.com/okht/quant-research)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-reproducir-la-investigación) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-instalación) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-instantáneas-de-datos) [![Last Commit](https://img.shields.io/github/last-commit/bycht/quant-research?color=7C3AED)](https://github.com/bycht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/bycht/quant-research?style=social)](https://github.com/bycht/quant-research)
 
 [![A-shares](https://img.shields.io/badge/A--shares-factor%20research-E11D48)](#-investigación-de-factores-de-acciones-a) [![Crypto](https://img.shields.io/badge/Crypto-BTC%20timing-F59E0B)](#-investigación-de-timing-de-btc) [![Machine Learning](https://img.shields.io/badge/ML-XGBoost-65A30D)](#-señales-de-aprendizaje-automático) [![Backtest Only](https://img.shields.io/badge/Use-backtest%20only-EF4444)](#-limitaciones)
 
@@ -178,7 +178,7 @@ El clasificador de volatilidad también se probó como filtro de riesgo. Su mayo
 La última ejecución de los notebooks guardados utilizó kernels de Python `3.13.5`.
 
 ```bash
-git clone https://github.com/okht/quant-research.git
+git clone https://github.com/bycht/quant-research.git
 cd quant-research
 
 python -m venv .venv
@@ -305,6 +305,6 @@ Solo para investigación y educación. No se ofrece asesoramiento de inversión 
 
 <br>
 
-Mantenido por [okht](https://github.com/okht)
+Mantenido por [bycht](https://github.com/bycht)
 
 </div>

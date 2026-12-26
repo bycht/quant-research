@@ -4,7 +4,7 @@
 
 ### *把有效结果、失败实验与关键假设都留在明面上。*
 
-[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-复现研究) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-安装) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-数据快照) [![Last Commit](https://img.shields.io/github/last-commit/okht/quant-research?color=7C3AED)](https://github.com/okht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/okht/quant-research?style=social)](https://github.com/okht/quant-research)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-复现研究) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-安装) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-数据快照) [![Last Commit](https://img.shields.io/github/last-commit/bycht/quant-research?color=7C3AED)](https://github.com/bycht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/bycht/quant-research?style=social)](https://github.com/bycht/quant-research)
 
 [![A-shares](https://img.shields.io/badge/A--shares-factor%20research-E11D48)](#-a-股因子研究) [![Crypto](https://img.shields.io/badge/Crypto-BTC%20timing-F59E0B)](#-btc-择时研究) [![Machine Learning](https://img.shields.io/badge/ML-XGBoost-65A30D)](#-机器学习信号) [![Backtest Only](https://img.shields.io/badge/Use-backtest%20only-EF4444)](#-局限)
 
@@ -178,7 +178,7 @@ flowchart LR
 已保存的 notebook 最后一次使用 Python `3.13.5` 内核执行。
 
 ```bash
-git clone https://github.com/okht/quant-research.git
+git clone https://github.com/bycht/quant-research.git
 cd quant-research
 
 python -m venv .venv
@@ -305,6 +305,6 @@ quant-research/
 
 <br>
 
-维护者：[okht](https://github.com/okht)
+维护者：[bycht](https://github.com/bycht)
 
 </div>

@@ -4,7 +4,7 @@
 
 ### *Сохраняйте на виду успехи, неудачи и предположения.*
 
-[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-воспроизведение-исследования) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-установка) [![Данные](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-снимки-данных) [![Последний коммит](https://img.shields.io/github/last-commit/okht/quant-research?color=7C3AED)](https://github.com/okht/quant-research/commits/main) [![Звёзды](https://img.shields.io/github/stars/okht/quant-research?style=social)](https://github.com/okht/quant-research)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-воспроизведение-исследования) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-установка) [![Данные](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-снимки-данных) [![Последний коммит](https://img.shields.io/github/last-commit/bycht/quant-research?color=7C3AED)](https://github.com/bycht/quant-research/commits/main) [![Звёзды](https://img.shields.io/github/stars/bycht/quant-research?style=social)](https://github.com/bycht/quant-research)
 
 [![Акции класса A](https://img.shields.io/badge/A--shares-factor%20research-E11D48)](#-факторное-исследование-акций-класса-a) [![Криптовалюты](https://img.shields.io/badge/Crypto-BTC%20timing-F59E0B)](#-исследование-тайминга-btc) [![Машинное обучение](https://img.shields.io/badge/ML-XGBoost-65A30D)](#-сигналы-машинного-обучения) [![Только бэктест](https://img.shields.io/badge/Use-backtest%20only-EF4444)](#-ограничения)
 
@@ -178,7 +178,7 @@ flowchart LR
 Сохранённые блокноты в последний раз выполнялись с ядрами Python `3.13.5`.
 
 ```bash
-git clone https://github.com/okht/quant-research.git
+git clone https://github.com/bycht/quant-research.git
 cd quant-research
 
 python -m venv .venv
@@ -305,6 +305,6 @@ quant-research/
 
 <br>
 
-Поддерживает [okht](https://github.com/okht)
+Поддерживает [bycht](https://github.com/bycht)
 
 </div>

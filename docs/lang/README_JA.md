@@ -4,7 +4,7 @@
 
 ### *成功、失敗、前提条件をすべて見える状態に。*
 
-[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-調査を再現する) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-インストール) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-データスナップショット) [![Last Commit](https://img.shields.io/github/last-commit/okht/quant-research?color=7C3AED)](https://github.com/okht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/okht/quant-research?style=social)](https://github.com/okht/quant-research)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-調査を再現する) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-インストール) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-データスナップショット) [![Last Commit](https://img.shields.io/github/last-commit/bycht/quant-research?color=7C3AED)](https://github.com/bycht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/bycht/quant-research?style=social)](https://github.com/bycht/quant-research)
 
 [![A-shares](https://img.shields.io/badge/A--shares-factor%20research-E11D48)](#-a株ファクター研究) [![Crypto](https://img.shields.io/badge/Crypto-BTC%20timing-F59E0B)](#-btcタイミング研究) [![Machine Learning](https://img.shields.io/badge/ML-XGBoost-65A30D)](#-機械学習シグナル) [![Backtest Only](https://img.shields.io/badge/Use-backtest%20only-EF4444)](#-制約)
 
@@ -178,7 +178,7 @@ flowchart LR
 保存されたNotebookは最後にPython `3.13.5`カーネルで実行されています。
 
 ```bash
-git clone https://github.com/okht/quant-research.git
+git clone https://github.com/bycht/quant-research.git
 cd quant-research
 
 python -m venv .venv
@@ -305,6 +305,6 @@ quant-research/
 
 <br>
 
-Maintained by [okht](https://github.com/okht)
+Maintained by [bycht](https://github.com/bycht)
 
 </div>

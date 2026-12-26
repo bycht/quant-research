@@ -4,7 +4,7 @@
 
 ### *Mantenha visíveis os acertos, as falhas e as premissas.*
 
-[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-reproduzir-a-pesquisa) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-instalação) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-instantâneos-de-dados) [![Last Commit](https://img.shields.io/github/last-commit/okht/quant-research?color=7C3AED)](https://github.com/okht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/okht/quant-research?style=social)](https://github.com/okht/quant-research)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-reproduzir-a-pesquisa) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-instalação) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-instantâneos-de-dados) [![Last Commit](https://img.shields.io/github/last-commit/bycht/quant-research?color=7C3AED)](https://github.com/bycht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/bycht/quant-research?style=social)](https://github.com/bycht/quant-research)
 
 [![A-shares](https://img.shields.io/badge/A--shares-factor%20research-E11D48)](#-pesquisa-de-fatores-de-ações-a) [![Crypto](https://img.shields.io/badge/Crypto-BTC%20timing-F59E0B)](#-pesquisa-de-timing-de-btc) [![Machine Learning](https://img.shields.io/badge/ML-XGBoost-65A30D)](#-sinais-de-aprendizado-de-máquina) [![Backtest Only](https://img.shields.io/badge/Use-backtest%20only-EF4444)](#-limitações)
 
@@ -178,7 +178,7 @@ O classificador de volatilidade também foi testado como filtro de risco. Sua po
 Os notebooks salvos foram executados pela última vez com kernels Python `3.13.5`.
 
 ```bash
-git clone https://github.com/okht/quant-research.git
+git clone https://github.com/bycht/quant-research.git
 cd quant-research
 
 python -m venv .venv
@@ -305,6 +305,6 @@ Apenas para pesquisa e educação. Não é fornecido aconselhamento de investime
 
 <br>
 
-Mantido por [okht](https://github.com/okht)
+Mantido por [bycht](https://github.com/bycht)
 
 </div>

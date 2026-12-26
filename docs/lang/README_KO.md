@@ -4,7 +4,7 @@
 
 ### *성공, 실패, 가정을 모두 보이는 곳에 남기세요.*
 
-[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-연구-재현) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-설치) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-데이터-스냅샷) [![Last Commit](https://img.shields.io/github/last-commit/okht/quant-research?color=7C3AED)](https://github.com/okht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/okht/quant-research?style=social)](https://github.com/okht/quant-research)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](#-연구-재현) [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](#-설치) [![Data](https://img.shields.io/badge/Data-through%202026--03--28-0D9488)](#-데이터-스냅샷) [![Last Commit](https://img.shields.io/github/last-commit/bycht/quant-research?color=7C3AED)](https://github.com/bycht/quant-research/commits/main) [![Stars](https://img.shields.io/github/stars/bycht/quant-research?style=social)](https://github.com/bycht/quant-research)
 
 [![A-shares](https://img.shields.io/badge/A--shares-factor%20research-E11D48)](#-중국-a주식-팩터-연구) [![Crypto](https://img.shields.io/badge/Crypto-BTC%20timing-F59E0B)](#-btc-타이밍-연구) [![Machine Learning](https://img.shields.io/badge/ML-XGBoost-65A30D)](#-머신-러닝-신호) [![Backtest Only](https://img.shields.io/badge/Use-backtest%20only-EF4444)](#-한계)
 
@@ -178,7 +178,7 @@ flowchart LR
 저장된 Notebook은 마지막으로 Python `3.13.5` 커널에서 실행되었습니다.
 
 ```bash
-git clone https://github.com/okht/quant-research.git
+git clone https://github.com/bycht/quant-research.git
 cd quant-research
 
 python -m venv .venv
@@ -305,6 +305,6 @@ quant-research/
 
 <br>
 
-Maintained by [okht](https://github.com/okht)
+Maintained by [bycht](https://github.com/bycht)
 
 </div>
